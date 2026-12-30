@@ -47,7 +47,10 @@ class DigitalstepApiTests {
     void tc001AndTc002_scenariosAndStepsAndMissingId404() throws Exception {
         mockMvc.perform(get("/api/scenarios"))
                 .andExpect(status().isOk())
+                .andExpect(jsonPath("$.length()").value(3))
                 .andExpect(jsonPath("$[0].title").value("카페 주문 연습"))
+                .andExpect(jsonPath("$[1].title").value("병원 접수 연습"))
+                .andExpect(jsonPath("$[2].title").value("패스트푸드 주문 연습"))
                 .andExpect(jsonPath("$[0].timeLimitSeconds").value(300));
 
         mockMvc.perform(get("/api/scenarios/{id}/steps", cafeScenarioId))
