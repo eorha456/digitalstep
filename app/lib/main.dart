@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'config/app_theme.dart';
 import 'screens/scenario_list_screen.dart';
 import 'services/kiosk_api_service.dart';
 
@@ -20,10 +21,7 @@ class DigitalStepApp extends StatelessWidget {
     return MaterialApp(
       title: '시니어 키오스크 연습 앱',
       debugShowCheckedModeBanner: false,
-      theme: ThemeData(
-        colorScheme: ColorScheme.fromSeed(seedColor: const Color(0xFF1E5AA8)),
-        useMaterial3: true,
-      ),
+      theme: AppTheme.light,
       home: ScenarioListScreen(apiService: apiService),
     );
   }
