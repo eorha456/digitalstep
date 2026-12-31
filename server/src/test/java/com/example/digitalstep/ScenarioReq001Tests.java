@@ -47,6 +47,19 @@ class ScenarioReq001Tests {
 
     @Test
     void tc001_returnsOnlyActiveScenariosOrderedByDisplayOrderAsc() throws Exception {
+        attemptLogRepository.deleteAll();
+        sessionRepository.deleteAll();
+        stepRepository.deleteAll();
+        scenarioRepository.deleteAll();
+
+        scenarioRepository.save(KioskScenario.builder()
+                .title("카페 주문 연습")
+                .description("매장 이용부터 모의 결제까지 연습합니다.")
+                .scenarioStatus(ScenarioStatus.ACTIVE)
+                .displayOrder(1)
+                .timeLimitSeconds(300)
+                .maxMistakesForPass(3)
+                .build());
         scenarioRepository.save(KioskScenario.builder()
                 .title("영화관 예매 연습")
                 .description("상영 시간 선택부터 좌석 선택, 결제까지 연습합니다.")
