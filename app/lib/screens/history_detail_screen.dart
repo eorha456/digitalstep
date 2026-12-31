@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import '../config/app_config.dart';
 import '../models/session_models.dart';
 import '../services/kiosk_api_service.dart';
+import '../utils/korean_labels.dart';
 import '../widgets/senior_widgets.dart';
 
 class HistoryDetailScreen extends StatefulWidget {
@@ -96,7 +97,7 @@ class _HistoryDetailScreenState extends State<HistoryDetailScreen> {
                 ),
                 const SizedBox(height: 8),
                 Text(
-                  '상태: ${s.sessionStatus} · 결과: ${s.resultGrade ?? "진행 중"}',
+                  '상태: ${KoreanLabels.sessionStatus(s.sessionStatus)} · 결과: ${KoreanLabels.resultGrade(s.resultGrade)}',
                   style: const TextStyle(fontSize: AppConfig.bodyFontSize),
                 ),
                 const SizedBox(height: 4),
@@ -135,7 +136,7 @@ class _HistoryDetailScreenState extends State<HistoryDetailScreen> {
                   color: attempt.isCorrect ? Colors.green : Colors.redAccent,
                 ),
                 title: Text(
-                  '${attempt.stepOrder}단계 · ${attempt.tappedTargetKey}',
+                  '${attempt.stepOrder}단계 · ${KoreanLabels.targetKey(attempt.tappedTargetKey)}',
                   style: const TextStyle(
                     fontSize: AppConfig.bodyFontSize,
                     fontWeight: FontWeight.w600,
