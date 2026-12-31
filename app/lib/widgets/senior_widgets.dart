@@ -51,30 +51,34 @@ class MistakeFeedbackBanner extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final bgColor = showHint ? const Color(0xFFFFF3CD) : const Color(0xFFFFF4E5);
+    final bgColor = showHint ? const Color(0xFFFFF8D6) : const Color(0xFFFFF4E5);
     final borderColor =
-        showHint ? const Color(0xFFD99A00) : const Color(0xFFD96B00);
-    final icon = showHint ? Icons.lightbulb_outline : Icons.touch_app_outlined;
+        showHint ? const Color(0xFFB77900) : const Color(0xFFD96B00);
+    final icon = showHint ? Icons.lightbulb : Icons.touch_app_outlined;
     final title = showHint ? '도움 힌트' : '다시 확인해 주세요';
 
-    return Container(
-      width: double.infinity,
-      padding: const EdgeInsets.all(20),
-      decoration: BoxDecoration(
-        color: bgColor,
-        border: Border.all(color: borderColor, width: 2),
-        borderRadius: BorderRadius.circular(14),
-      ),
-      child: Row(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Icon(icon, color: borderColor, size: 28),
-          const SizedBox(width: 14),
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                if (!showHint) ...[
+    return Semantics(
+      liveRegion: true,
+      child: Container(
+        width: double.infinity,
+        padding: const EdgeInsets.all(20),
+        decoration: BoxDecoration(
+          color: bgColor,
+          border: Border.all(
+            color: borderColor,
+            width: showHint ? 3 : 2,
+          ),
+          borderRadius: BorderRadius.circular(14),
+        ),
+        child: Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Icon(icon, color: borderColor, size: 32),
+            const SizedBox(width: 14),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
                   Container(
                     padding: const EdgeInsets.symmetric(
                       horizontal: 10,
@@ -94,25 +98,26 @@ class MistakeFeedbackBanner extends StatelessWidget {
                     ),
                   ),
                   const SizedBox(height: 10),
-                ],
-                Text(
-                  message,
-                  style: const TextStyle(
-                    fontSize: AppConfig.bodyFontSize,
-                    fontWeight: FontWeight.w600,
-                    color: Color(0xFF1A1A1A),
-                    height: 1.45,
+                  Text(
+                    message,
+                    style: TextStyle(
+                      fontSize: showHint
+                          ? AppConfig.bodyFontSize + 2
+                          : AppConfig.bodyFontSize,
+                      fontWeight: showHint ? FontWeight.w700 : FontWeight.w600,
+                      color: const Color(0xFF1A1A1A),
+                      height: 1.45,
+                    ),
                   ),
-                ),
-              ],
+                ],
+              ),
             ),
-          ),
-        ],
+          ],
+        ),
       ),
     );
   }
 }
-
 
 class ErrorStateView extends StatelessWidget {
   final String message;
