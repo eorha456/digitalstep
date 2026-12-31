@@ -392,6 +392,36 @@ class _PracticeStepScreenState extends State<PracticeStepScreen> {
     }
   }
 
+  void _showHintPreview(KioskStepModel step) {
+    setState(() {
+      _feedbackMessage = step.hintText;
+      _showHint = true;
+    });
+  }
+
+  Widget _withHintPreviewButton(Widget child, KioskStepModel step) {
+    return Stack(
+      children: [
+        child,
+        Positioned(
+          right: 16,
+          bottom: 92,
+          child: FloatingActionButton.extended(
+            heroTag: 'hint_preview_fab',
+            onPressed: _submitting ? null : () => _showHintPreview(step),
+            backgroundColor: const Color(0xFFB77900),
+            foregroundColor: Colors.white,
+            icon: const Icon(Icons.lightbulb_outline, size: 24),
+            label: const Text(
+              '힌트 미리 보기',
+              style: TextStyle(fontSize: 16, fontWeight: FontWeight.w700),
+            ),
+          ),
+        ),
+      ],
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     if (widget.steps.isEmpty) {
@@ -420,40 +450,46 @@ class _PracticeStepScreenState extends State<PracticeStepScreen> {
         widget.scenario.title.contains('커피');
 
     if (isCafe) {
-      return MegaCoffeeKioskView(
-        scenario: widget.scenario,
-        step: step,
-        stepIndex: _currentIndex,
-        totalSteps: totalSteps,
-        remainingSeconds: remaining,
-        isTimeWarning: isTimeWarning,
-        totalMistakes: _totalMistakes,
-        feedbackMessage: _feedbackMessage,
-        showHint: _showHint,
-        submitting: _submitting,
-        selectedHistory: _selectedHistory,
-        onOptionTapped: _onOptionTapped,
-        onAbort: () => _finishSession(requestedStatus: 'ABORTED'),
+      return _withHintPreviewButton(
+        MegaCoffeeKioskView(
+          scenario: widget.scenario,
+          step: step,
+          stepIndex: _currentIndex,
+          totalSteps: totalSteps,
+          remainingSeconds: remaining,
+          isTimeWarning: isTimeWarning,
+          totalMistakes: _totalMistakes,
+          feedbackMessage: _feedbackMessage,
+          showHint: _showHint,
+          submitting: _submitting,
+          selectedHistory: _selectedHistory,
+          onOptionTapped: _onOptionTapped,
+          onAbort: () => _finishSession(requestedStatus: 'ABORTED'),
+        ),
+        step,
       );
     }
 
     final isHospital = widget.scenario.title.contains('병원');
 
     if (isHospital) {
-      return HospitalKioskView(
-        scenario: widget.scenario,
-        step: step,
-        stepIndex: _currentIndex,
-        totalSteps: totalSteps,
-        remainingSeconds: remaining,
-        isTimeWarning: isTimeWarning,
-        totalMistakes: _totalMistakes,
-        feedbackMessage: _feedbackMessage,
-        showHint: _showHint,
-        submitting: _submitting,
-        selectedHistory: _selectedHistory,
-        onOptionTapped: _onOptionTapped,
-        onAbort: () => _finishSession(requestedStatus: 'ABORTED'),
+      return _withHintPreviewButton(
+        HospitalKioskView(
+          scenario: widget.scenario,
+          step: step,
+          stepIndex: _currentIndex,
+          totalSteps: totalSteps,
+          remainingSeconds: remaining,
+          isTimeWarning: isTimeWarning,
+          totalMistakes: _totalMistakes,
+          feedbackMessage: _feedbackMessage,
+          showHint: _showHint,
+          submitting: _submitting,
+          selectedHistory: _selectedHistory,
+          onOptionTapped: _onOptionTapped,
+          onAbort: () => _finishSession(requestedStatus: 'ABORTED'),
+        ),
+        step,
       );
     }
 
@@ -461,105 +497,111 @@ class _PracticeStepScreenState extends State<PracticeStepScreen> {
         widget.scenario.title.contains('버거');
 
     if (isFastFood) {
-      return FastFoodKioskView(
-        scenario: widget.scenario,
-        step: step,
-        stepIndex: _currentIndex,
-        totalSteps: totalSteps,
-        remainingSeconds: remaining,
-        isTimeWarning: isTimeWarning,
-        totalMistakes: _totalMistakes,
-        feedbackMessage: _feedbackMessage,
-        showHint: _showHint,
-        submitting: _submitting,
-        selectedHistory: _selectedHistory,
-        onOptionTapped: _onOptionTapped,
-        onAbort: () => _finishSession(requestedStatus: 'ABORTED'),
+      return _withHintPreviewButton(
+        FastFoodKioskView(
+          scenario: widget.scenario,
+          step: step,
+          stepIndex: _currentIndex,
+          totalSteps: totalSteps,
+          remainingSeconds: remaining,
+          isTimeWarning: isTimeWarning,
+          totalMistakes: _totalMistakes,
+          feedbackMessage: _feedbackMessage,
+          showHint: _showHint,
+          submitting: _submitting,
+          selectedHistory: _selectedHistory,
+          onOptionTapped: _onOptionTapped,
+          onAbort: () => _finishSession(requestedStatus: 'ABORTED'),
+        ),
+        step,
       );
     }
 
-    return Scaffold(
-      backgroundColor: const Color(0xFF2B313B),
-      body: SafeArea(
-        child: Center(
-          child: ConstrainedBox(
-            constraints: const BoxConstraints(maxWidth: 680),
-            child: Container(
-              margin: const EdgeInsets.all(12),
-              decoration: BoxDecoration(
-                color: brand.boardBg,
-                borderRadius: BorderRadius.circular(24),
-                border: Border.all(color: const Color(0xFF1A1E24), width: 6),
-                boxShadow: const [
-                  BoxShadow(
-                    color: Colors.black45,
-                    blurRadius: 20,
-                    offset: Offset(0, 10),
-                  ),
-                ],
-              ),
-              child: ClipRRect(
-                borderRadius: BorderRadius.circular(18),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  children: [
-                    _buildKioskHeader(
-                      brand: brand,
-                      stepOrder: step.stepOrder,
-                      totalSteps: totalSteps,
-                      progressPercent: progressPercent,
-                      remaining: remaining,
-                      isTimeWarning: isTimeWarning,
+    return _withHintPreviewButton(
+      Scaffold(
+        backgroundColor: const Color(0xFF2B313B),
+        body: SafeArea(
+          child: Center(
+            child: ConstrainedBox(
+              constraints: const BoxConstraints(maxWidth: 680),
+              child: Container(
+                margin: const EdgeInsets.all(12),
+                decoration: BoxDecoration(
+                  color: brand.boardBg,
+                  borderRadius: BorderRadius.circular(24),
+                  border: Border.all(color: const Color(0xFF1A1E24), width: 6),
+                  boxShadow: const [
+                    BoxShadow(
+                      color: Colors.black45,
+                      blurRadius: 20,
+                      offset: Offset(0, 10),
                     ),
-                    LinearProgressIndicator(
-                      value: progressValue,
-                      minHeight: 8,
-                      backgroundColor: Colors.black12,
-                      valueColor: AlwaysStoppedAnimation<Color>(brand.primary),
-                    ),
-                    Expanded(
-                      child: SingleChildScrollView(
-                        padding: const EdgeInsets.all(18),
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.stretch,
-                          children: [
-                            _buildMissionBanner(brand, step.instructionText),
-                            if (isTimeWarning) ...[
-                              const SizedBox(height: 12),
-                              const MistakeFeedbackBanner(
-                                message: '시간이 1분 이내로 남았습니다. 천천히 마무리해 주세요.',
-                                showHint: false,
-                              ),
+                  ],
+                ),
+                child: ClipRRect(
+                  borderRadius: BorderRadius.circular(18),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      _buildKioskHeader(
+                        brand: brand,
+                        stepOrder: step.stepOrder,
+                        totalSteps: totalSteps,
+                        progressPercent: progressPercent,
+                        remaining: remaining,
+                        isTimeWarning: isTimeWarning,
+                      ),
+                      LinearProgressIndicator(
+                        value: progressValue,
+                        minHeight: 8,
+                        backgroundColor: Colors.black12,
+                        valueColor: AlwaysStoppedAnimation<Color>(brand.primary),
+                      ),
+                      Expanded(
+                        child: SingleChildScrollView(
+                          padding: const EdgeInsets.all(18),
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.stretch,
+                            children: [
+                              _buildMissionBanner(brand, step.instructionText),
+                              if (isTimeWarning) ...[
+                                const SizedBox(height: 12),
+                                const MistakeFeedbackBanner(
+                                  message: '시간이 1분 이내로 남았습니다. 천천히 마무리해 주세요.',
+                                  showHint: false,
+                                ),
+                              ],
+                              if (_feedbackMessage != null) ...[
+                                const SizedBox(height: 12),
+                                MistakeFeedbackBanner(
+                                  message: _feedbackMessage!,
+                                  showHint: _showHint,
+                                ),
+                              ],
+                              const SizedBox(height: 18),
+                              if (isConfirmStep) ...[
+                                _buildOrderSummaryReceipt(brand),
+                                const SizedBox(height: 16),
+                              ],
+                              if (isPaymentStep) ...[
+                                _buildCardTerminalGraphic(brand),
+                                const SizedBox(height: 16),
+                              ],
+                              _buildOptionGrid(brand, step.options),
                             ],
-                            if (_feedbackMessage != null) ...[
-                              const SizedBox(height: 12),
-                              MistakeFeedbackBanner(
-                                message: _feedbackMessage!,
-                                showHint: _showHint,
-                              ),
-                            ],
-                            const SizedBox(height: 18),
-                            if (isConfirmStep) ...[
-                              _buildOrderSummaryReceipt(brand),
-                              const SizedBox(height: 16),
-                            ],
-                            if (isPaymentStep) ...[
-                              _buildCardTerminalGraphic(brand),
-                              const SizedBox(height: 16),
-                            ],
-                            _buildOptionGrid(brand, step.options),
-                          ],
+                          ),
                         ),
                       ),
-                    ),
-                    _buildBottomCartBar(brand),
-                  ],
+                      _buildBottomCartBar(brand),
+                    ],
+                  ),
                 ),
               ),
             ),
           ),
         ),
       ),
+      step,
     );
   }
 
