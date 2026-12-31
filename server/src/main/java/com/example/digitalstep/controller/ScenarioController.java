@@ -5,6 +5,7 @@ import com.example.digitalstep.dto.StepResponse;
 import com.example.digitalstep.service.ScenarioService;
 import java.util.List;
 import lombok.RequiredArgsConstructor;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -18,8 +19,8 @@ public class ScenarioController {
     private final ScenarioService scenarioService;
 
     @GetMapping
-    public List<ScenarioResponse> getActiveScenarios() {
-        return scenarioService.getActiveScenarios();
+    public ResponseEntity<List<ScenarioResponse>> getActiveScenarios() {
+        return ResponseEntity.ok(scenarioService.getActiveScenarios());
     }
 
     @GetMapping("/{id}/steps")
