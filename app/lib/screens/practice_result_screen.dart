@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import '../config/app_config.dart';
 import '../models/session_models.dart';
+import '../utils/korean_labels.dart';
 import '../widgets/senior_widgets.dart';
 
 class PracticeResultScreen extends StatelessWidget {
@@ -73,7 +74,7 @@ class PracticeResultScreen extends StatelessWidget {
                       const Divider(height: 32),
                       _MetricRow(
                         label: '종료 상태',
-                        value: result.sessionStatus,
+                        value: KoreanLabels.sessionStatus(result.sessionStatus),
                       ),
                       const SizedBox(height: 8),
                       _MetricRow(

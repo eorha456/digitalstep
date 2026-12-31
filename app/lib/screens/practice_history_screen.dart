@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import '../config/app_config.dart';
 import '../models/session_models.dart';
 import '../services/kiosk_api_service.dart';
+import '../utils/korean_labels.dart';
 import '../widgets/senior_widgets.dart';
 import 'history_detail_screen.dart';
 
@@ -91,11 +92,8 @@ class _PracticeHistoryScreenState extends State<PracticeHistoryScreen> {
       itemBuilder: (context, index) {
         final item = items[index];
         final seconds = (item.totalDurationMs / 1000).toStringAsFixed(1);
-        final gradeLabel = item.resultGrade == 'PASSED'
-            ? '통과'
-            : item.resultGrade == 'RETRY_RECOMMENDED'
-                ? '재도전 권장'
-                : '진행 중';
+        final gradeLabel = KoreanLabels.resultGrade(item.resultGrade);
+        final statusLabel = KoreanLabels.sessionStatus(item.sessionStatus);
 
         return Card(
           child: ListTile(
@@ -113,7 +111,7 @@ class _PracticeHistoryScreenState extends State<PracticeHistoryScreen> {
             subtitle: Padding(
               padding: const EdgeInsets.only(top: 6),
               child: Text(
-                '오터치 ${item.totalMistakeCount}회 · $seconds초 · ${item.sessionStatus}',
+                '오터치 ${item.totalMistakeCount}회 · $seconds초 · $statusLabel',
                 style: const TextStyle(fontSize: 16),
               ),
             ),
