@@ -41,7 +41,10 @@ class DigitalstepRepositoryTests {
         List<KioskScenario> activeScenarios =
                 scenarioRepository.findByScenarioStatusOrderByDisplayOrderAsc(ScenarioStatus.ACTIVE);
 
-        assertThat(activeScenarios).hasSize(1);
+        assertThat(activeScenarios).hasSize(3);
+        assertThat(activeScenarios).extracting(KioskScenario::getTitle)
+                .containsExactly("카페 주문 연습", "병원 접수 연습", "패스트푸드 주문 연습");
+
         KioskScenario cafe = activeScenarios.get(0);
         assertThat(cafe.getTitle()).isEqualTo("카페 주문 연습");
         assertThat(cafe.getTimeLimitSeconds()).isEqualTo(300);

@@ -6,8 +6,8 @@
 
 | 팀원 | 담당 기능 (`REQ`) | 브랜치명 | 핵심 담당 파일 | 커밋/PR 목표 |
 | :--- | :--- | :--- | :--- | :--- |
-| **1번** | `REQ-001` 시나리오 목록 | `feat/req-001-scenarios` | `ScenarioController.java`, `ScenarioService.java`, `scenario_list_screen.dart` | 시나리오 카드/빈 상태 UI 점검·개선, `TC-001` 기록, GitHub 저장소 초기 생성·PR 머지 관리 |
-| **2번** | `REQ-002` 단계 진행 · 타이머 | `feat/req-002-steps` | `PracticeSessionController.java`(세션 시작), `practice_step_screen.dart` | 단계 진행·300초 타이머·`TIMEOUT` 흐름 검증·개선, `TC-002` 기록 |
+| **1번 (리더)** | `REQ-002` 단계 진행 · 타이머 (+ 공용 테마·시나리오) | `feat/req-002-steps` | `PracticeSessionController.java`(세션 시작), `practice_step_screen.dart`, `app_theme.dart` | 단계 진행·300초 타이머·`TIMEOUT` 흐름 검증·개선, `TC-002` 기록, GitHub 저장소·PR 머지 관리 |
+| **2번 (YS님)** | `REQ-001` 시나리오 목록 | `feat/req-001-scenarios` | `ScenarioController.java`, `ScenarioService.java`, `scenario_list_screen.dart` | 시나리오 카드/빈 상태 UI 점검·개선, API·위젯 테스트, `TC-001` 기록 |
 | **3번** | `REQ-003` 오터치 · 힌트 · 체류시간 | `feat/req-003-attempts` | `PracticeSessionService.java`(`recordAttempt`), `senior_widgets.dart`(`MistakeFeedbackBanner`) | 오터치 1회/2회 힌트 배너 가독성 개선, 음수 `dwellTimeMs` `400` 검증, `TC-003` 기록 |
 | **4번** | `REQ-004` 결과 판정 · 취약 단계 진단 | `feat/req-004-result` | `PracticeSessionService.java`(`completeSession`, `findWeakestStep`), `practice_result_screen.dart` | `PASSED`/`RETRY_RECOMMENDED` 및 `weakestStep` 안내 UI 개선, 재종료 `409` 검증, `TC-004` 기록 |
 | **5번** | `REQ-005` 이력 조회 · 실배포 점검 | `feat/req-005-history-deploy` | `PracticeSessionController.java`(이력 조회), `practice_history_screen.dart`, `history_detail_screen.dart`, `app_config.dart`, `docs/05_DEPLOY_GUIDE.md` | 이력 목록·상세 UI 개선, Render+TiDB 배포 설정 점검, `TC-005` 기록 |
