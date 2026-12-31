@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import '../models/scenario_models.dart';
 import '../widgets/senior_widgets.dart';
 
-/// 맥도날드 키오스크 감성 전용 컬러 상수 (추가 패키지 없이 기본 Flutter SDK만 사용)
+/// 패스트푸드 무인 주문 키오스크 컬러 상수 (추가 패키지 없이 기본 Flutter SDK만 사용)
 class _McColors {
   static const Color red = Color(0xFFDA291C);
   static const Color darkRed = Color(0xFFB31D13);
@@ -82,7 +82,7 @@ class FastFoodMenuMeta {
           price: 2000,
           kcal: 420,
           badge: '추천',
-          detail: '후렌치 후라이(M) + 탄산음료(M) 포함',
+          detail: '감자튀김(M) + 탄산음료(M) 포함',
           icon: Icons.fastfood,
         );
       case 'order_now':
@@ -167,20 +167,20 @@ class FastFoodKioskView extends StatefulWidget {
 
 class _FastFoodKioskViewState extends State<FastFoodKioskView> {
   int _quantity = 1;
-  String _selectedSide = '후렌치 후라이(M)';
-  String _selectedDrink = '코카콜라(M)';
+  String _selectedSide = '감자튀김(M)';
+  String _selectedDrink = '콜라(M)';
   String _iceLevel = '얼음 보통';
   final Set<String> _excludedIngredients = {};
   int _estimatedUnitPrice = 0;
 
   static const List<String> _sides = [
-    '후렌치 후라이(M)',
+    '감자튀김(M)',
     '코울슬로',
     '콘샐러드',
   ];
   static const List<String> _drinks = [
-    '코카콜라(M)',
-    '스프라이트(M)',
+    '콜라(M)',
+    '사이다(M)',
     '아이스 아메리카노',
   ];
   static const List<String> _iceOptions = ['얼음 보통', '얼음 적게', '얼음 없이'];
@@ -338,13 +338,10 @@ class _FastFoodKioskViewState extends State<FastFoodKioskView> {
               shape: BoxShape.circle,
             ),
             child: const Center(
-              child: Text(
-                'M',
-                style: TextStyle(
-                  color: _McColors.red,
-                  fontSize: 28,
-                  fontWeight: FontWeight.w900,
-                ),
+              child: Icon(
+                Icons.lunch_dining,
+                color: _McColors.red,
+                size: 28,
               ),
             ),
           ),
@@ -354,7 +351,7 @@ class _FastFoodKioskViewState extends State<FastFoodKioskView> {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 const Text(
-                  '맥스텝 버거 키오스크',
+                  '디지털스텝 버거 키오스크',
                   style: TextStyle(
                     color: Colors.white,
                     fontSize: 20,

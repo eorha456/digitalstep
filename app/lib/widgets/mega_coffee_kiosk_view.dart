@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import '../models/scenario_models.dart';
 import '../widgets/senior_widgets.dart';
 
-/// 메가MGC커피 키오스크 시그니처 컬러 (추가 패키지 없이 기본 Flutter SDK만 사용)
+/// 카페 무인 주문 키오스크 컬러 (추가 패키지 없이 기본 Flutter SDK만 사용)
 class _MegaColors {
   static const Color yellow = Color(0xFFFDD000);
   static const Color darkYellow = Color(0xFFE5BA00);
@@ -89,9 +89,9 @@ class MegaMenuMeta {
       case 'size_large':
         return const MegaMenuMeta(
           price: 1000,
-          tag: '메가(L)',
+          tag: '대용량(L)',
           tagColor: _MegaColors.hotRed,
-          detail: '넉넉한 메가 사이즈 업 (+1,000원)',
+          detail: '넉넉한 대용량 사이즈 업 (+1,000원)',
           icon: Icons.free_breakfast,
         );
       case 'confirm_order':
@@ -333,19 +333,15 @@ class _MegaCoffeeKioskViewState extends State<MegaCoffeeKioskView> {
       child: Row(
         children: [
           Container(
-            padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
+            padding: const EdgeInsets.all(8),
             decoration: BoxDecoration(
               color: _MegaColors.black,
               borderRadius: BorderRadius.circular(10),
             ),
-            child: const Text(
-              'MEGA',
-              style: TextStyle(
-                color: _MegaColors.yellow,
-                fontSize: 18,
-                fontWeight: FontWeight.w900,
-                letterSpacing: 1.2,
-              ),
+            child: const Icon(
+              Icons.local_cafe,
+              color: _MegaColors.yellow,
+              size: 26,
             ),
           ),
           const SizedBox(width: 12),
@@ -354,7 +350,7 @@ class _MegaCoffeeKioskViewState extends State<MegaCoffeeKioskView> {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 const Text(
-                  'MEGA MGC 스텝 커피',
+                  '디지털스텝 커피',
                   style: TextStyle(
                     color: _MegaColors.black,
                     fontSize: 20,
