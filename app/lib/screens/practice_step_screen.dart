@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'package:flutter/material.dart';
 import '../config/app_config.dart';
+import '../config/app_theme.dart';
 import '../models/scenario_models.dart';
 import '../services/kiosk_api_service.dart';
 import '../widgets/senior_widgets.dart';
@@ -25,6 +26,8 @@ class PracticeStepScreen extends StatefulWidget {
 }
 
 class _PracticeStepScreenState extends State<PracticeStepScreen> {
+  static const int _timeWarningThresholdSeconds = 60;
+
   int _currentIndex = 0;
   int _totalMistakes = 0;
   int _elapsedSeconds = 0;
@@ -149,13 +152,17 @@ class _PracticeStepScreenState extends State<PracticeStepScreen> {
     }
 
     final step = widget.steps[_currentIndex];
+    final totalSteps = widget.steps.length;
+    final progressValue = (_currentIndex + 1) / totalSteps;
+    final progressPercent = (progressValue * 100).round();
     final remaining =
         (widget.scenario.timeLimitSeconds - _elapsedSeconds).clamp(0, 9999);
+    final isTimeWarning = remaining <= _timeWarningThresholdSeconds;
 
     return Scaffold(
       appBar: AppBar(
         title: Text(
-          '${widget.scenario.title} (${step.stepOrder}/${widget.steps.length})',
+          '${widget.scenario.title} (${step.stepOrder}/$totalSteps)',
           style: const TextStyle(fontSize: 20, fontWeight: FontWeight.w700),
         ),
         actions: [
@@ -163,13 +170,16 @@ class _PracticeStepScreenState extends State<PracticeStepScreen> {
             onPressed: _submitting
                 ? null
                 : () => _finishSession(requestedStatus: 'ABORTED'),
-            child: const Text('그만하기', style: TextStyle(fontSize: 16)),
+            child: const Text(
+              '그만하기',
+              style: TextStyle(fontSize: 16, color: Colors.white),
+            ),
           ),
         ],
       ),
       body: SafeArea(
         child: Padding(
-          padding: const EdgeInsets.all(20),
+          padding: const EdgeInsets.all(AppTheme.pagePadding),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
@@ -177,27 +187,68 @@ class _PracticeStepScreenState extends State<PracticeStepScreen> {
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
                   Text(
-                    '남은 시간: ${remaining ~/ 60}분 ${remaining % 60}초',
+                    '진행률: $progressPercent% (${_currentIndex + 1}/$totalSteps단계)',
                     style: const TextStyle(
-                      fontSize: 17,
-                      fontWeight: FontWeight.w600,
+                      fontSize: 16,
+                      fontWeight: FontWeight.w700,
+                      color: AppTheme.primary,
                     ),
                   ),
                   Text(
                     '오터치: $_totalMistakes회',
                     style: const TextStyle(
                       fontSize: 17,
-                      fontWeight: FontWeight.w600,
-                      color: Colors.redAccent,
+                      fontWeight: FontWeight.w700,
+                      color: AppTheme.mistakeBorder,
                     ),
                   ),
                 ],
               ),
+              const SizedBox(height: 8),
+              ClipRRect(
+                borderRadius: BorderRadius.circular(8),
+                child: LinearProgressIndicator(
+                  value: progressValue,
+                  minHeight: 12,
+                  backgroundColor: const Color(0xFFDCE5F2),
+                  valueColor:
+                      const AlwaysStoppedAnimation<Color>(AppTheme.primary),
+                ),
+              ),
+              const SizedBox(height: 12),
+              Row(
+                children: [
+                  Icon(
+                    Icons.timer_outlined,
+                    size: 22,
+                    color:
+                        isTimeWarning ? AppTheme.mistakeBorder : Colors.black87,
+                  ),
+                  const SizedBox(width: 6),
+                  Text(
+                    '남은 시간: ${remaining ~/ 60}분 ${remaining % 60}초',
+                    style: TextStyle(
+                      fontSize: 17,
+                      fontWeight: FontWeight.w700,
+                      color: isTimeWarning
+                          ? AppTheme.mistakeBorder
+                          : Colors.black87,
+                    ),
+                  ),
+                ],
+              ),
+              if (isTimeWarning) ...[
+                const SizedBox(height: 10),
+                const MistakeFeedbackBanner(
+                  message: '시간이 1분 이내로 남았습니다. 천천히 마무리해 주세요.',
+                  showHint: false,
+                ),
+              ],
               const SizedBox(height: 16),
               Container(
                 padding: const EdgeInsets.all(20),
                 decoration: BoxDecoration(
-                  color: const Color(0xFFEEF4FF),
+                  color: AppTheme.surfaceTint,
                   borderRadius: BorderRadius.circular(14),
                 ),
                 child: Text(

@@ -146,6 +146,33 @@ class DigitalstepApiTests {
                 .andExpect(header().string("Access-Control-Allow-Origin", "http://localhost:5173"));
     }
 
+    @Test
+    void tc002_missingScenarioSessionReturns404AndTimeoutClosesAsRetryRecommended() throws Exception {
+        // 없는 시나리오 ID로 세션 생성 -> 404
+        mockMvc.perform(post("/api/sessions")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("{\"scenarioId\":99999}"))
+                .andExpect(status().isNotFound())
+                .andExpect(jsonPath("$.code").value("SCENARIO_NOT_FOUND"));
+
+        // 정상 세션 생성 후 300초 초과 요청(TIMEOUT) -> TIMEOUT + RETRY_RECOMMENDED
+        MvcResult createResult = mockMvc.perform(post("/api/sessions")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("{\"scenarioId\":" + cafeScenarioId + "}"))
+                .andExpect(status().isCreated())
+                .andExpect(jsonPath("$.sessionStatus").value("IN_PROGRESS"))
+                .andReturn();
+
+        Long sessionId = extractLongField(createResult.getResponse().getContentAsString(), "sessionId");
+
+        mockMvc.perform(post("/api/sessions/{sessionId}/complete", sessionId)
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("{\"requestedStatus\":\"TIMEOUT\"}"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.sessionStatus").value("TIMEOUT"))
+                .andExpect(jsonPath("$.resultGrade").value("RETRY_RECOMMENDED"));
+    }
+
     private Long extractLongField(String json, String fieldName) {
         String key = "\"" + fieldName + "\":";
         int start = json.indexOf(key) + key.length();
